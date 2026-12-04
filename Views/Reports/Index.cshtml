@@ -1,0 +1,616 @@
+﻿
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="container-fluid mt-4 mb-5">
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold">
+                📊 Inventory Reports
+            </h1>
+
+            <p class="text-muted mb-0">
+                Real-time reports from your inventory database
+            </p>
+        </div>
+
+        <a href="@Url.Action("Index", "Home")"
+           class="btn btn-outline-primary">
+            ← Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="row g-4 mb-5">
+
+        <!-- TOTAL SALES -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="text-muted">
+                        💰 Total Sales
+                    </div>
+
+                    <h2 class="fw-bold mt-2">
+                        ₹@ViewBag.TotalSales
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PURCHASE TRANSACTIONS -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="text-muted">
+                        🛒 Purchase Transactions
+                    </div>
+
+                    <h2 class="fw-bold mt-2">
+                        @ViewBag.TotalPurchases
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SALE TRANSACTIONS -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="text-muted">
+                        🏷️ Sale Transactions
+                    </div>
+
+                    <h2 class="fw-bold mt-2">
+                        @ViewBag.TotalSalesTransactions
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STOCK REPORT -->
+
+    <div class="card shadow-sm mb-5">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4 class="mb-0">
+                📦 Stock Report
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (ViewBag.StockReport != null &&
+                 ViewBag.StockReport.Count > 0)
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Product
+                                </th>
+
+                                <th>
+                                    SKU
+                                </th>
+
+                                <th>
+                                    Price
+                                </th>
+
+                                <th>
+                                    Current Stock
+                                </th>
+
+                                <th>
+                                    Reorder Level
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var product in ViewBag.StockReport)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            @product.ProductName
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @product.SKU
+                                    </td>
+
+                                    <td>
+                                        ₹@product.Price
+                                    </td>
+
+                                    <td>
+                                        @product.StockQuantity
+                                    </td>
+
+                                    <td>
+                                        @product.ReorderLevel
+                                    </td>
+
+                                    <td>
+
+                                        @if (product.StockQuantity == 0)
+                                        {
+                                            <span class="badge bg-danger">
+                                                Out of Stock
+                                            </span>
+                                        }
+                                        else if (product.StockQuantity <= product.ReorderLevel)
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Low Stock
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">
+                                                In Stock
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-4">
+                    No stock data available.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- PURCHASE REPORT -->
+
+    <div class="card shadow-sm mb-5">
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+                🛒 Purchase Report
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (ViewBag.PurchaseReport != null &&
+                 ViewBag.PurchaseReport.Count > 0)
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Product
+                                </th>
+
+                                <th>
+                                    Quantity
+                                </th>
+
+                                <th>
+                                    Purchase Price
+                                </th>
+
+                                <th>
+                                    Total
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var purchase in ViewBag.PurchaseReport)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @purchase.Product?.ProductName
+                                    </td>
+
+                                    <td>
+                                        @purchase.Quantity
+                                    </td>
+
+                                    <td>
+                                        ₹@purchase.PurchasePrice
+                                    </td>
+
+                                    <td>
+                                        ₹@(purchase.Quantity * purchase.PurchasePrice)
+                                    </td>
+
+                                    <td>
+                                        @purchase.PurchaseDate.ToString("dd-MM-yyyy")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-4">
+                    No purchase data available.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- SALES REPORT -->
+
+    <div class="card shadow-sm mb-5">
+
+        <div class="card-header bg-warning">
+
+            <h4 class="mb-0">
+                🏷️ Sales Report
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (ViewBag.SalesReport != null &&
+                 ViewBag.SalesReport.Count > 0)
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Product
+                                </th>
+
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Quantity
+                                </th>
+
+                                <th>
+                                    Sale Price
+                                </th>
+
+                                <th>
+                                    Total
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var sale in ViewBag.SalesReport)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @sale.Product?.ProductName
+                                    </td>
+
+                                    <td>
+                                        @sale.Customer?.CustomerName
+                                    </td>
+
+                                    <td>
+                                        @sale.Quantity
+                                    </td>
+
+                                    <td>
+                                        ₹@sale.SalePrice
+                                    </td>
+
+                                    <td>
+                                        ₹@(sale.Quantity * sale.SalePrice)
+                                    </td>
+
+                                    <td>
+                                        @sale.SaleDate.ToString("dd-MM-yyyy")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-4">
+                    No sales data available.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- LOW STOCK REPORT -->
+
+    <div class="card shadow-sm mb-5">
+
+        <div class="card-header bg-warning">
+
+            <h4 class="mb-0">
+                ⚠️ Low Stock Report
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (ViewBag.LowStockReport != null &&
+                 ViewBag.LowStockReport.Count > 0)
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Product
+                                </th>
+
+                                <th>
+                                    SKU
+                                </th>
+
+                                <th>
+                                    Current Stock
+                                </th>
+
+                                <th>
+                                    Reorder Level
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var product in ViewBag.LowStockReport)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            @product.ProductName
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @product.SKU
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-warning text-dark">
+                                            @product.StockQuantity
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @product.ReorderLevel
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-success py-4">
+                    ✅ No low stock products.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- OUT OF STOCK REPORT -->
+
+    <div class="card shadow-sm mb-5">
+
+        <div class="card-header bg-danger text-white">
+
+            <h4 class="mb-0">
+                🔴 Out Of Stock Report
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (ViewBag.OutOfStockReport != null &&
+                 ViewBag.OutOfStockReport.Count > 0)
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Product
+                                </th>
+
+                                <th>
+                                    SKU
+                                </th>
+
+                                <th>
+                                    Stock
+                                </th>
+
+                                <th>
+                                    Reorder Level
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var product in ViewBag.OutOfStockReport)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            @product.ProductName
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @product.SKU
+                                    </td>
+
+                                    <td>
+
+                                        <span class="badge bg-danger">
+                                            0
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        @product.ReorderLevel
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-success py-4">
+                    ✅ No out of stock products.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+

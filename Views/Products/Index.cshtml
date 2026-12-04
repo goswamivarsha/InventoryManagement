@@ -1,0 +1,626 @@
+﻿@model IEnumerable<InventoryManagement.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<style>
+
+    .products-page {
+        min-height: calc(100vh - 56px);
+        padding: 35px 4%;
+        background: #07111f;
+        color: #e2e8f0;
+    }
+
+    .products-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+        .products-header h1 {
+            color: white;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .products-header p {
+            color: #94a3b8;
+            margin: 7px 0 0;
+            font-size: 14px;
+        }
+
+    .header-buttons {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .back-home-btn {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.12);
+        color: #cbd5e1;
+        padding: 12px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .back-home-btn:hover {
+            background: rgba(255,255,255,.1);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .add-product-btn {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 10px 25px rgba(37,99,235,.25);
+        transition: .2s;
+    }
+
+        .add-product-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .products-box {
+        background: rgba(11,25,41,.95);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    }
+
+    .product-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .search-box {
+        width: 320px;
+    }
+
+        .search-box input {
+            width: 100%;
+            height: 44px;
+            padding: 0 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.1);
+            background: #0f1e30;
+            color: white;
+            outline: none;
+        }
+
+            .search-box input::placeholder {
+                color: #64748b;
+            }
+
+            .search-box input:focus {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+            }
+
+    .product-count {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .products-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .products-table th {
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            padding: 14px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .products-table td {
+            color: #cbd5e1;
+            font-size: 13px;
+            padding: 17px 10px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            vertical-align: middle;
+        }
+
+        .products-table tr:last-child td {
+            border-bottom: none;
+        }
+
+    .product-name {
+        color: white;
+        font-weight: 600;
+    }
+
+    /* Product name clickable */
+
+    .product-link {
+        text-decoration: none;
+        transition: .2s;
+    }
+
+        .product-link:hover {
+            color: #60a5fa;
+            text-decoration: underline;
+        }
+
+    .sku {
+        color: #64748b;
+        font-size: 11px;
+    }
+
+    .category-badge {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 20px;
+        background: rgba(59,130,246,.1);
+        color: #60a5fa;
+        font-size: 11px;
+    }
+
+    .stock-good {
+        color: #86efac;
+        font-weight: 700;
+    }
+
+    .stock-low {
+        color: #fbbf24;
+        font-weight: 700;
+    }
+
+    .stock-out {
+        color: #f87171;
+        font-weight: 700;
+    }
+
+    .status-active {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: rgba(34,197,94,.1);
+        color: #86efac;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .empty-products {
+        text-align: center;
+        padding: 70px 20px;
+    }
+
+    .empty-icon {
+        font-size: 50px;
+        margin-bottom: 15px;
+    }
+
+    .empty-products h3 {
+        color: white;
+        font-weight: 700;
+    }
+
+    .empty-products p {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .action-btn {
+        border: none;
+        background: transparent;
+        padding: 5px 7px;
+        text-decoration: none;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .view-btn {
+        color: #60a5fa;
+    }
+
+    .edit-btn {
+        color: #60a5fa;
+    }
+
+    .delete-btn {
+        color: #f87171;
+    }
+
+    .action-btn:hover {
+        opacity: .7;
+    }
+
+    @@media (max-width: 768px) {
+
+        .products-page {
+            padding: 25px 15px;
+        }
+
+        .products-header {
+            display: block;
+        }
+
+        .header-buttons {
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .product-toolbar {
+            display: block;
+        }
+
+        .search-box {
+            width: 100%;
+        }
+
+        .product-count {
+            display: block;
+            margin-top: 12px;
+        }
+    }
+
+</style>
+
+
+<div class="products-page">
+
+    <!-- HEADER -->
+
+    <div class="products-header">
+
+        <div>
+
+            <h1>
+                Product Management
+            </h1>
+
+            <p>
+                Manage your products, stock and inventory information.
+            </p>
+
+        </div>
+
+
+        <div class="header-buttons">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="back-home-btn">
+
+                ← Back to Home
+
+            </a>
+
+            <a asp-controller="Products"
+               asp-action="Create"
+               class="add-product-btn">
+
+                + Add Product
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- PRODUCTS BOX -->
+
+    <div class="products-box">
+
+        <div class="product-toolbar">
+
+            <div class="search-box">
+
+                <input type="text"
+                       placeholder="🔎 Search products..."
+                       id="searchInput" />
+
+            </div>
+
+            <span class="product-count">
+
+                Showing @Model.Count() products
+
+            </span>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            @if (Model.Any())
+            {
+                <table class="products-table"
+                       id="productsTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Product
+                            </th>
+
+                            <th>
+                                SKU
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Price
+                            </th>
+
+                            <th>
+                                Stock
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @foreach (var product in Model)
+                        {
+                            <tr>
+
+                                <!-- PRODUCT -->
+
+                                <td>
+
+                                    <a asp-controller="Products"
+                                       asp-action="Details"
+                                       asp-route-id="@product.ProductId"
+                                       class="product-name product-link">
+
+                                        @product.ProductName
+
+                                    </a>
+
+                                </td>
+
+
+                                <!-- SKU -->
+
+                                <td>
+
+                                    <span class="sku">
+
+                                        @product.SKU
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- CATEGORY -->
+
+                                <td>
+
+                                    <span class="category-badge">
+
+                                        @product.Category?.CategoryName
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- PRICE -->
+
+                                <td>
+
+                                    ₹@product.Price.ToString("N2")
+
+                                </td>
+
+
+                                <!-- STOCK -->
+
+                                <td>
+
+                                    @if (product.StockQuantity == 0)
+                                    {
+                                        <span class="stock-out">
+
+                                            @product.StockQuantity
+
+                                        </span>
+                                    }
+                                    else if (product.StockQuantity <= product.ReorderLevel)
+                                    {
+                                        <span class="stock-low">
+
+                                            @product.StockQuantity
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="stock-good">
+
+                                            @product.StockQuantity
+
+                                        </span>
+                                    }
+
+                                </td>
+
+
+                                <!-- STATUS -->
+
+                                <td>
+
+                                    @if (product.StockQuantity == 0)
+                                    {
+                                        <span class="status-active"
+                                              style="background: rgba(239,68,68,.1); color:#f87171;">
+
+                                            Out of Stock
+
+                                        </span>
+                                    }
+                                    else if (product.StockQuantity <= product.ReorderLevel)
+                                    {
+                                        <span class="status-active"
+                                              style="background: rgba(245,158,11,.1); color:#fbbf24;">
+
+                                            Low Stock
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-active">
+
+                                            In Stock
+
+                                        </span>
+                                    }
+
+                                </td>
+
+
+                                <!-- ACTIONS -->
+
+                                <td>
+
+                                    <!-- VIEW -->
+
+                                    <a asp-controller="Products"
+                                       asp-action="Details"
+                                       asp-route-id="@product.ProductId"
+                                       class="action-btn view-btn"
+                                       title="View Product">
+
+                                        👁️
+
+                                    </a>
+
+
+                                    <!-- EDIT -->
+
+                                    <a asp-controller="Products"
+                                       asp-action="Edit"
+                                       asp-route-id="@product.ProductId"
+                                       class="action-btn edit-btn"
+                                       title="Edit">
+
+                                        ✏️
+
+                                    </a>
+
+
+                                    <!-- DELETE -->
+
+                                    <a asp-controller="Products"
+                                       asp-action="Delete"
+                                       asp-route-id="@product.ProductId"
+                                       class="action-btn delete-btn"
+                                       title="Delete">
+
+                                        🗑️
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+            }
+            else
+            {
+                <div class="empty-products">
+
+                    <div class="empty-icon">
+                        📦
+                    </div>
+
+                    <h3>
+                        No Products Yet
+                    </h3>
+
+                    <p>
+                        Your inventory is empty. Add your first product to get started.
+                    </p>
+
+                    <a asp-controller="Products"
+                       asp-action="Create"
+                       class="add-product-btn">
+
+                        + Add Your First Product
+
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    document.getElementById("searchInput")?.addEventListener("keyup", function() {
+
+        var searchValue = this.value.toLowerCase();
+
+        var rows = document.querySelectorAll("#productsTable tbody tr");
+
+        rows.forEach(function(row) {
+
+            var rowText = row.innerText.toLowerCase();
+
+            if (rowText.includes(searchValue)) {
+
+                row.style.display = "";
+
+            }
+            else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+</script>

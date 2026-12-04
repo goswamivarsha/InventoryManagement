@@ -1,0 +1,209 @@
+﻿
+@model InventoryManagement.Models.Sale
+
+@{
+    ViewData["Title"] = "New Sale";
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1>New Sale</h1>
+
+            <p class="text-muted">
+                Create a new sale and automatically update product stock.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            ← Back to Sales
+        </a>
+
+    </div>
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+
+                <!-- PRODUCT -->
+
+                <div class="mb-3">
+
+                    <label asp-for="ProductId"
+                           class="form-label">
+                        Product
+                    </label>
+
+                    <select asp-for="ProductId"
+                            asp-items="ViewBag.Products"
+                            class="form-select"
+                            id="productSelect">
+
+                        <option value="">
+                            -- Select Product --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="ProductId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- CUSTOMER -->
+
+                <div class="mb-3">
+
+                    <label asp-for="CustomerId"
+                           class="form-label">
+                        Customer
+                    </label>
+
+                    <select asp-for="CustomerId"
+                            asp-items="ViewBag.Customers"
+                            class="form-select">
+
+                        <option value="">
+                            -- Select Customer --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="CustomerId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- QUANTITY -->
+
+                <div class="mb-3">
+
+                    <label asp-for="Quantity"
+                           class="form-label">
+                        Quantity
+                    </label>
+
+                    <input asp-for="Quantity"
+                           type="number"
+                           min="1"
+                           class="form-control"
+                           placeholder="Enter quantity" />
+
+                    <span asp-validation-for="Quantity"
+                          class="text-danger">
+                    </span>
+
+                    <small class="text-muted">
+                        Available stock will be checked automatically.
+                    </small>
+
+                </div>
+
+
+                <!-- SALE PRICE -->
+
+                <div class="mb-3">
+
+                    <label asp-for="SalePrice"
+                           class="form-label">
+                        Sale Price Per Unit
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            ₹
+                        </span>
+
+                        <input asp-for="SalePrice"
+                               type="number"
+                               step="0.01"
+                               min="0"
+                               class="form-control"
+                               placeholder="Enter selling price" />
+
+                    </div>
+
+                    <span asp-validation-for="SalePrice"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- SALE DATE -->
+
+                <div class="mb-3">
+
+                    <label asp-for="SaleDate"
+                           class="form-label">
+                        Sale Date
+                    </label>
+
+                    <input asp-for="SaleDate"
+                           type="datetime-local"
+                           class="form-control" />
+
+                    <span asp-validation-for="SaleDate"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="d-flex gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        💰 Save Sale
+
+                    </button>
+
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}
+

@@ -1,0 +1,1612 @@
+﻿@model InventoryManagement.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<style>
+
+    .details-page {
+        min-height: calc(100vh - 56px);
+        padding: 35px 4%;
+        background: #07111f;
+        color: #e2e8f0;
+    }
+
+    .details-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+        .details-header h1 {
+            color: white;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .details-header p {
+            color: #94a3b8;
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+    .back-btn {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.12);
+        color: #cbd5e1;
+        padding: 11px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,.1);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+
+    /* ================= MAIN CARD ================= */
+
+    .details-card {
+        max-width: 1100px;
+        margin: auto;
+        background: rgba(11,25,41,.95);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    }
+
+
+    /* ================= PRODUCT TOP ================= */
+
+    .product-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 25px;
+        margin-bottom: 25px;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .product-title-area h2 {
+        color: white;
+        font-size: 25px;
+        margin: 0;
+        font-weight: 800;
+    }
+
+    .product-title-area span {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .product-id {
+        background: rgba(59,130,246,.1);
+        color: #60a5fa;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+    /* ================= INFORMATION ================= */
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .info-box {
+        background: #0f1e30;
+        border: 1px solid rgba(255,255,255,.06);
+        border-radius: 13px;
+        padding: 18px;
+    }
+
+    .info-label {
+        color: #64748b;
+        font-size: 11px;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .info-value {
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .price-value {
+        color: #86efac;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .stock-value {
+        color: #60a5fa;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+
+    /* ================= SCANNER SECTION ================= */
+
+    .scanner-section {
+        margin-top: 35px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .scanner-heading {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+        .scanner-heading h3 {
+            color: white;
+            font-size: 21px;
+            margin: 0 0 8px;
+        }
+
+        .scanner-heading p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0;
+        }
+
+
+    /* ================= TWO COLUMNS ================= */
+
+    .scanner-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        align-items: start;
+    }
+
+
+    /* ================= QR CARD ================= */
+
+    .qr-card,
+    .drop-card {
+        background: #0f1e30;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 16px;
+        padding: 22px;
+        text-align: center;
+    }
+
+        .qr-card h4,
+        .drop-card h4 {
+            color: white;
+            font-size: 15px;
+            margin: 0 0 15px;
+        }
+
+
+    /* ================= QR IMAGE ================= */
+
+    .qr-container {
+        margin: 10px auto 0;
+        padding: 18px;
+        width: fit-content;
+        background: white;
+        border-radius: 14px;
+        cursor: grab;
+        transition: .2s;
+    }
+
+        .qr-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(96,165,250,.25);
+        }
+
+        .qr-container:active {
+            cursor: grabbing;
+        }
+
+        .qr-container img {
+            display: block;
+            width: 240px;
+            height: 240px;
+            object-fit: contain;
+        }
+
+    .qr-drag-text {
+        color: #64748b;
+        font-size: 12px;
+        margin-top: 12px;
+    }
+
+
+    /* ================= DROP SCANNER ================= */
+
+    .drop-scanner {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        height: 300px;
+        margin: auto;
+        background: #020617;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 2px dashed rgba(96,165,250,.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: .25s;
+    }
+
+        .drop-scanner::before,
+        .drop-scanner::after {
+            content: "";
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            border-color: #60a5fa;
+            border-style: solid;
+            pointer-events: none;
+        }
+
+        .drop-scanner::before {
+            top: 25px;
+            left: 25px;
+            border-width: 3px 0 0 3px;
+        }
+
+        .drop-scanner::after {
+            bottom: 25px;
+            right: 25px;
+            border-width: 0 3px 3px 0;
+        }
+
+
+    .scanner-corner-top-right,
+    .scanner-corner-bottom-left {
+        position: absolute;
+        width: 45px;
+        height: 45px;
+        border-color: #60a5fa;
+        border-style: solid;
+        pointer-events: none;
+    }
+
+    .scanner-corner-top-right {
+        top: 25px;
+        right: 25px;
+        border-width: 3px 3px 0 0;
+    }
+
+    .scanner-corner-bottom-left {
+        bottom: 25px;
+        left: 25px;
+        border-width: 0 0 3px 3px;
+    }
+
+
+    /* ================= DRAG ACTIVE ================= */
+
+    .drop-scanner.drag-over {
+        border-color: #60a5fa;
+        background: rgba(37,99,235,.15);
+        transform: scale(1.02);
+        box-shadow: 0 0 30px rgba(96,165,250,.25);
+    }
+
+
+    /* ================= DROP CONTENT ================= */
+
+    .drop-content {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        pointer-events: none;
+    }
+
+    .drop-icon {
+        font-size: 48px;
+    }
+
+    .drop-content strong {
+        color: #60a5fa;
+        font-size: 17px;
+    }
+
+    .drop-content span {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+
+    /* ================= DROPPED QR ================= */
+
+    #droppedQR {
+        width: 190px;
+        height: 190px;
+        object-fit: contain;
+        background: white;
+        padding: 10px;
+        border-radius: 12px;
+        display: none;
+        z-index: 5;
+    }
+
+
+    /* ================= SCANNING LINE ================= */
+
+    .scan-line {
+        position: absolute;
+        left: 45px;
+        right: 45px;
+        top: 50%;
+        height: 2px;
+        background: #60a5fa;
+        box-shadow: 0 0 12px #60a5fa;
+        display: none;
+        animation: scanAnimation 2s infinite;
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    @@keyframes scanAnimation {
+
+        0% {
+            top: 25%;
+        }
+
+        50% {
+            top: 75%;
+        }
+
+        100% {
+            top: 25%;
+        }
+    }
+
+
+    /* =====================================================
+           PROFESSIONAL PRODUCT RESULT CARD
+           ===================================================== */
+
+    .scan-result {
+        display: none;
+        margin-top: 20px;
+        padding: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        text-align: left;
+        animation: resultAppear .35s ease;
+    }
+
+    @@keyframes resultAppear {
+
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    /* Success */
+
+    .scan-result.success {
+        background: #0b1f18;
+        border: 1px solid rgba(74,222,128,.25);
+        color: #e2e8f0;
+    }
+
+
+    /* Error */
+
+    .scan-result.error {
+        background: rgba(127,29,29,.15);
+        border: 1px solid rgba(248,113,113,.25);
+        color: #fca5a5;
+        padding: 16px;
+    }
+
+
+    /* Result Header */
+
+    .result-header {
+        padding: 18px 20px;
+        background: rgba(34,197,94,.08);
+        border-bottom: 1px solid rgba(74,222,128,.15);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .result-check {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(34,197,94,.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .result-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: #86efac;
+    }
+
+    .result-subtitle {
+        font-size: 11px;
+        color: #64748b;
+        margin-top: 3px;
+    }
+
+
+    /* Result Body */
+
+    .result-body {
+        padding: 18px 20px;
+    }
+
+    .result-product-name {
+        color: white;
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+
+    /* Result Grid */
+
+    .result-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .result-item {
+        background: rgba(255,255,255,.035);
+        border: 1px solid rgba(255,255,255,.05);
+        border-radius: 9px;
+        padding: 11px;
+    }
+
+    .result-item-label {
+        display: block;
+        color: #64748b;
+        font-size: 9px;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .result-item-value {
+        display: block;
+        color: #e2e8f0;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .result-price {
+        color: #86efac;
+    }
+
+    .result-stock {
+        color: #60a5fa;
+    }
+
+
+    /* Stock status */
+
+    .result-status {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(96,165,250,.07);
+        border: 1px solid rgba(96,165,250,.12);
+        font-size: 11px;
+        font-weight: 700;
+        color: #60a5fa;
+    }
+
+
+    /* ================= BOTTOM ================= */
+
+    .bottom-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .edit-product-btn {
+        background: rgba(59,130,246,.1);
+        border: 1px solid rgba(59,130,246,.2);
+        color: #60a5fa;
+        padding: 11px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .products-btn {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.1);
+        color: #cbd5e1;
+        padding: 11px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+        .edit-product-btn:hover,
+        .products-btn:hover {
+            color: white;
+        }
+
+
+    /* ================= MOBILE ================= */
+
+    @@media (max-width: 768px) {
+
+        .details-page {
+            padding: 25px 15px;
+        }
+
+        .details-header {
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .details-card {
+            padding: 20px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .product-top {
+            display: block;
+        }
+
+        .product-id {
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .scanner-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .qr-container img {
+            width: 210px;
+            height: 210px;
+        }
+
+        .drop-scanner {
+            height: 260px;
+        }
+
+        .result-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>
+
+
+<div class="details-page">
+
+    <!-- HEADER -->
+
+    <div class="details-header">
+
+        <div>
+
+            <h1>
+                Product Details
+            </h1>
+
+            <p>
+                View product information and scan its QR code.
+            </p>
+
+        </div>
+
+        <a asp-controller="Products"
+           asp-action="Index"
+           class="back-btn">
+
+            ← Back to Products
+
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CARD -->
+
+    <div class="details-card">
+
+        <!-- PRODUCT HEADER -->
+
+        <div class="product-top">
+
+            <div class="product-title-area">
+
+                <h2>
+                    @Model.ProductName
+                </h2>
+
+                <span>
+                    Product Information
+                </span>
+
+            </div>
+
+            <div class="product-id">
+
+                Product ID: #@Model.ProductId
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT INFORMATION -->
+
+        <div class="info-grid">
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Product Name
+                </div>
+
+                <div class="info-value">
+                    @Model.ProductName
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    SKU
+                </div>
+
+                <div class="info-value">
+                    @Model.SKU
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Category
+                </div>
+
+                <div class="info-value">
+                    @(Model.Category?.CategoryName ?? "N/A")
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Supplier
+                </div>
+
+                <div class="info-value">
+                    @(Model.Supplier?.SupplierName ?? "N/A")
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Price
+                </div>
+
+                <div class="price-value">
+                    ₹@Model.Price.ToString("N2")
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Available Stock
+                </div>
+
+                <div class="stock-value">
+                    @Model.StockQuantity
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Reorder Level
+                </div>
+
+                <div class="info-value">
+                    @Model.ReorderLevel
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    Stock Status
+                </div>
+
+                <div class="info-value">
+
+                    @if (Model.StockQuantity == 0)
+                    {
+                        <span style="color:#f87171;">
+                            Out of Stock
+                        </span>
+                    }
+                    else if (Model.StockQuantity <= Model.ReorderLevel)
+                    {
+                        <span style="color:#fbbf24;">
+                            Low Stock
+                        </span>
+                    }
+                    else
+                    {
+                        <span style="color:#86efac;">
+                            In Stock
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QR SCANNER -->
+
+        <div class="scanner-section">
+
+            <div class="scanner-heading">
+
+                <h3>
+                    📱 QR Code Scanner
+                </h3>
+
+                <p>
+                    Drag the QR code into the scanner area to scan the product.
+                </p>
+
+            </div>
+
+
+            <div class="scanner-grid">
+
+
+                <!-- LEFT QR -->
+
+                <div class="qr-card">
+
+                    <h4>
+                        📱 Product QR Code
+                    </h4>
+
+                    <div class="qr-container"
+                         id="qrContainer">
+
+                        <img id="qrImage"
+                             src="@Url.Action("GenerateQr", "Products", new { id = Model.ProductId })"
+                             alt="Product QR Code"
+                             draggable="true" />
+
+                    </div>
+
+                    <div class="qr-drag-text">
+
+                        👆 Drag this QR code into
+                        <strong>Drop QR Here</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT DROP -->
+
+                <div class="drop-card">
+
+                    <h4>
+                        🔍 QR Scanner
+                    </h4>
+
+                    <div id="qrDropZone"
+                         class="drop-scanner">
+
+                        <div class="scanner-corner-top-right">
+                        </div>
+
+                        <div class="scanner-corner-bottom-left">
+                        </div>
+
+                        <div class="scan-line"
+                             id="scanLine">
+                        </div>
+
+                        <div class="drop-content"
+                             id="dropContent">
+
+                            <div class="drop-icon">
+                                📥
+                            </div>
+
+                            <strong>
+                                DROP QR HERE
+                            </strong>
+
+                            <span>
+                                Drag the QR code from the left
+                            </span>
+
+                        </div>
+
+                        <img id="droppedQR"
+                             alt="Dropped QR Code" />
+
+                    </div>
+
+
+                    <!-- PROFESSIONAL RESULT -->
+
+                    <div id="scanResult"
+                         class="scan-result">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM BUTTONS -->
+
+        <div class="bottom-actions">
+
+            <a asp-controller="Products"
+               asp-action="Edit"
+               asp-route-id="@Model.ProductId"
+               class="edit-product-btn">
+
+                ✏️ Edit Product
+
+            </a>
+
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="products-btn">
+
+                ← All Products
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- QR DECODER -->
+
+<script src="https://unpkg.com/html5-qrcode"
+        type="text/javascript">
+</script>
+
+
+<script>
+
+    /* =========================================================
+       ELEMENTS
+       ========================================================= */
+
+    const qrImage =
+        document.getElementById("qrImage");
+
+    const qrDropZone =
+        document.getElementById("qrDropZone");
+
+    const dropContent =
+        document.getElementById("dropContent");
+
+    const droppedQR =
+        document.getElementById("droppedQR");
+
+    const scanLine =
+        document.getElementById("scanLine");
+
+    const scanResult =
+        document.getElementById("scanResult");
+
+
+    /* =========================================================
+       DRAG START
+       ========================================================= */
+
+    qrImage.addEventListener(
+        "dragstart",
+        function(event) {
+
+            event.dataTransfer.setData(
+                "text/plain",
+                qrImage.src
+            );
+
+            event.dataTransfer.effectAllowed =
+                "copy";
+
+        }
+    );
+
+
+    /* =========================================================
+       DRAG OVER
+       ========================================================= */
+
+    qrDropZone.addEventListener(
+        "dragover",
+        function(event) {
+
+            event.preventDefault();
+
+            qrDropZone.classList.add(
+                "drag-over"
+            );
+
+            event.dataTransfer.dropEffect =
+                "copy";
+
+        }
+    );
+
+
+    /* =========================================================
+       DRAG LEAVE
+       ========================================================= */
+
+    qrDropZone.addEventListener(
+        "dragleave",
+        function() {
+
+            qrDropZone.classList.remove(
+                "drag-over"
+            );
+
+        }
+    );
+
+
+    /* =========================================================
+       DROP
+       ========================================================= */
+
+    qrDropZone.addEventListener(
+        "drop",
+        async function(event) {
+
+            event.preventDefault();
+
+            qrDropZone.classList.remove(
+                "drag-over"
+            );
+
+
+            const imageUrl =
+                event.dataTransfer.getData(
+                    "text/plain"
+                );
+
+
+            if (!imageUrl) {
+
+                showError(
+                    "❌ QR image was not received."
+                );
+
+                return;
+            }
+
+
+            /* Show dropped QR */
+
+            droppedQR.src =
+                imageUrl;
+
+            droppedQR.style.display =
+                "block";
+
+            dropContent.style.display =
+                "none";
+
+
+            /* Show scanning animation */
+
+            scanLine.style.display =
+                "block";
+
+
+            showLoading(
+                "🔍 Reading QR Code..."
+            );
+
+
+            await decodeQR(
+                imageUrl
+            );
+
+        }
+    );
+
+
+    /* =========================================================
+       DECODE QR
+       ========================================================= */
+
+    async function decodeQR(imageUrl) {
+
+        let qrScanner = null;
+
+        let temporaryContainer = null;
+
+
+        try {
+
+            temporaryContainer =
+                document.createElement("div");
+
+            temporaryContainer.id =
+                "qrDecoderContainer";
+
+            temporaryContainer.style.position =
+                "fixed";
+
+            temporaryContainer.style.left =
+                "-99999px";
+
+            temporaryContainer.style.top =
+                "-99999px";
+
+            temporaryContainer.style.width =
+                "1px";
+
+            temporaryContainer.style.height =
+                "1px";
+
+            document.body.appendChild(
+                temporaryContainer
+            );
+
+
+            qrScanner =
+                new Html5Qrcode(
+                    "qrDecoderContainer"
+                );
+
+
+            const response =
+                await fetch(imageUrl);
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load QR image."
+                );
+
+            }
+
+
+            const blob =
+                await response.blob();
+
+
+            const file =
+                new File(
+                    [blob],
+                    "product-qr.png",
+                    {
+                        type:
+                            blob.type ||
+                            "image/png"
+                    }
+                );
+
+
+            const decodedText =
+                await qrScanner.scanFile(
+                    file,
+                    true
+                );
+
+
+            console.log(
+                "Decoded QR:",
+                decodedText
+            );
+
+
+            scanLine.style.display =
+                "none";
+
+
+            const sku =
+                extractSKU(
+                    decodedText
+                );
+
+
+            if (!sku) {
+
+                showError(
+                    "❌ SKU was not found inside the QR code."
+                );
+
+                return;
+            }
+
+
+            showLoading(
+                "✓ QR Code Scanned<br>" +
+                "<span style='font-size:11px;color:#64748b;'>" +
+                "SKU: " +
+                escapeHtml(sku) +
+                "</span><br><br>" +
+                "🔎 Finding product..."
+            );
+
+
+            await findProduct(
+                sku
+            );
+
+        }
+        catch (error) {
+
+            console.error(
+                "QR Decode Error:",
+                error
+            );
+
+
+            scanLine.style.display =
+                "none";
+
+
+            showError(
+                "❌ QR code could not be read.<br>" +
+                "<small>Please drag the QR code again.</small>"
+            );
+
+        }
+        finally {
+
+            if (qrScanner) {
+
+                try {
+
+                    await qrScanner.clear();
+
+                }
+                catch (error) {
+
+                    console.log(error);
+
+                }
+
+            }
+
+
+            if (temporaryContainer) {
+
+                temporaryContainer.remove();
+
+            }
+
+        }
+
+    }
+
+
+    /* =========================================================
+       EXTRACT SKU
+       ========================================================= */
+
+    function extractSKU(decodedText) {
+
+        const match =
+            decodedText.match(
+                /SKU\s*:\s*(.+)/i
+            );
+
+
+        if (!match) {
+
+            return null;
+
+        }
+
+
+        let sku =
+            match[1].trim();
+
+
+        sku =
+            sku.split(
+                /\r?\n/
+            )[0].trim();
+
+
+        return sku;
+
+    }
+
+
+    /* =========================================================
+       FIND PRODUCT
+       ========================================================= */
+
+    async function findProduct(sku) {
+
+        try {
+
+            const url =
+                '@Url.Action("ScanProduct", "Products")'
+                +
+                '?sku='
+                +
+                encodeURIComponent(sku);
+
+
+            const response =
+                await fetch(url);
+
+
+            const data =
+                await response.json();
+
+
+            if (!response.ok ||
+                !data.success) {
+
+                showError(
+                    "❌ Product not found.<br>" +
+                    "<strong>SKU:</strong> " +
+                    escapeHtml(sku)
+                );
+
+                return;
+
+            }
+
+
+            /* =================================================
+               PRODUCT STATUS
+               ================================================= */
+
+            let stockStatus =
+                "In Stock";
+
+            let stockClass =
+                "result-stock";
+
+
+            if (Number(data.stock) === 0) {
+
+                stockStatus =
+                    "Out of Stock";
+
+                stockClass =
+                    "result-out";
+
+            }
+            else if (
+                Number(data.stock) <=
+                Number(data.reorderLevel)
+            ) {
+
+                stockStatus =
+                    "Low Stock";
+
+                stockClass =
+                    "result-low";
+
+            }
+
+
+            /* =================================================
+               PROFESSIONAL PRODUCT CARD
+               ================================================= */
+
+            scanResult.className =
+                "scan-result success";
+
+
+            scanResult.innerHTML =
+
+                `
+                    <div class="result-header">
+
+                        <div class="result-check">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <div class="result-title">
+                                PRODUCT FOUND
+                            </div>
+
+                            <div class="result-subtitle">
+                                QR code successfully verified
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-body">
+
+                        <div class="result-product-name">
+
+                            ${escapeHtml(data.productName)}
+
+                        </div>
+
+
+                        <div class="result-grid">
+
+
+                            <div class="result-item">
+
+                                <span class="result-item-label">
+                                    Product ID
+                                </span>
+
+                                <span class="result-item-value">
+                                    #${data.productId}
+                                </span>
+
+                            </div>
+
+
+                            <div class="result-item">
+
+                                <span class="result-item-label">
+                                    SKU
+                                </span>
+
+                                <span class="result-item-value">
+                                    ${escapeHtml(data.sku)}
+                                </span>
+
+                            </div>
+
+
+                            <div class="result-item">
+
+                                <span class="result-item-label">
+                                    Category
+                                </span>
+
+                                <span class="result-item-value">
+                                    ${escapeHtml(data.category)}
+                                </span>
+
+                            </div>
+
+
+                            <div class="result-item">
+
+                                <span class="result-item-label">
+                                    Supplier
+                                </span>
+
+                                <span class="result-item-value">
+                                    ${escapeHtml(data.supplier)}
+                                </span>
+
+                            </div>
+
+
+                            <div class="result-item">
+
+                                <span class="result-item-label">
+                                    Price
+                                </span>
+
+                                <span class="result-item-value result-price">
+                                    ₹${Number(data.price).toFixed(2)}
+                                </span>
+
+                            </div>
+
+
+                            <div class="result-item">
+
+                                <span class="result-item-label">
+                                    Available Stock
+                                </span>
+
+                                <span class="result-item-value result-stock">
+                                    ${data.stock}
+                                </span>
+
+                            </div>
+
+
+                            <div class="result-item">
+
+                                <span class="result-item-label">
+                                    Reorder Level
+                                </span>
+
+                                <span class="result-item-value">
+                                    ${data.reorderLevel}
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="result-status">
+
+                            📦 Stock Status:
+                            <span class="${stockClass}">
+                                ${stockStatus}
+                            </span>
+
+                        </div>
+
+                    </div>
+                    `;
+
+
+            scanResult.style.display =
+                "block";
+
+
+            scanResult.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "center"
+
+            });
+
+        }
+        catch (error) {
+
+            console.error(
+                "Backend Error:",
+                error
+            );
+
+
+            showError(
+                "❌ Unable to connect to the database."
+            );
+
+        }
+
+    }
+
+
+    /* =========================================================
+       LOADING RESULT
+       ========================================================= */
+
+    function showLoading(message) {
+
+        scanResult.className =
+            "scan-result success";
+
+        scanResult.style.display =
+            "block";
+
+        scanResult.innerHTML =
+
+            `
+                <div style="
+                    padding:16px;
+                    color:#60a5fa;
+                    font-weight:700;
+                ">
+
+                    ${message}
+
+                </div>
+                `;
+
+    }
+
+
+    /* =========================================================
+       ERROR RESULT
+       ========================================================= */
+
+    function showError(message) {
+
+        scanResult.className =
+            "scan-result error";
+
+        scanResult.style.display =
+            "block";
+
+        scanResult.innerHTML =
+            message;
+
+    }
+
+
+    /* =========================================================
+       ESCAPE HTML
+       ========================================================= */
+
+    function escapeHtml(value) {
+
+        const div =
+            document.createElement("div");
+
+        div.textContent =
+            value;
+
+        return div.innerHTML;
+
+    }
+
+</script>

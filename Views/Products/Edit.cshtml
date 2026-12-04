@@ -1,0 +1,392 @@
+﻿@model InventoryManagement.Models.Product
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<style>
+
+    .edit-page {
+        min-height: calc(100vh - 56px);
+        padding: 40px 20px;
+        background: #07111f;
+        color: #e2e8f0;
+    }
+
+    .edit-container {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .edit-header {
+        margin-bottom: 25px;
+    }
+
+        .edit-header h1 {
+            color: white;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .edit-header p {
+            color: #94a3b8;
+            margin: 0;
+        }
+
+    .edit-card {
+        background: rgba(11,25,41,.95);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+
+    .form-label {
+        color: #cbd5e1;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        background: #0f1e30;
+        border: 1px solid rgba(255,255,255,.1);
+        color: white;
+        border-radius: 10px;
+        padding: 12px 14px;
+    }
+
+        .form-control:focus {
+            background: #0f1e30;
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+        }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+    .form-text {
+        color: #64748b;
+    }
+
+    .text-danger {
+        font-size: 12px;
+    }
+
+    .button-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 30px;
+        gap: 15px;
+    }
+
+    .back-products-btn {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.12);
+        color: #cbd5e1;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .back-products-btn:hover {
+            background: rgba(255,255,255,.1);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .save-btn {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-weight: 700;
+        box-shadow: 0 10px 25px rgba(37,99,235,.25);
+        transition: .2s;
+    }
+
+        .save-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .product-id {
+        display: inline-block;
+        background: rgba(59,130,246,.1);
+        color: #60a5fa;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        margin-bottom: 15px;
+    }
+
+    @@media (max-width: 768px) {
+
+        .edit-page {
+            padding: 25px 15px;
+        }
+
+        .edit-card {
+            padding: 20px;
+        }
+
+        .button-row {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+
+        .back-products-btn,
+        .save-btn {
+            text-align: center;
+            width: 100%;
+        }
+    }
+
+</style>
+
+
+<div class="edit-page">
+
+    <div class="edit-container">
+
+        <!-- HEADER -->
+
+        <div class="edit-header">
+
+            <span class="product-id">
+                Product ID: @Model.ProductId
+            </span>
+
+            <h1>
+                Edit Product
+            </h1>
+
+            <p>
+                Update your product and inventory information.
+            </p>
+
+        </div>
+
+
+        <!-- FORM CARD -->
+
+        <div class="edit-card">
+
+            <form asp-action="Edit" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       asp-for="ProductId" />
+
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+
+                <div class="row g-4">
+
+                    <!-- PRODUCT NAME -->
+
+                    <div class="col-md-6">
+
+                        <label asp-for="ProductName"
+                               class="form-label">
+
+                            Product Name
+
+                        </label>
+
+                        <input asp-for="ProductName"
+                               class="form-control"
+                               placeholder="Enter product name" />
+
+                        <span asp-validation-for="ProductName"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- SKU -->
+
+                    <div class="col-md-6">
+
+                        <label asp-for="SKU"
+                               class="form-label">
+
+                            SKU
+
+                        </label>
+
+                        <input asp-for="SKU"
+                               class="form-control"
+                               placeholder="Example: MOU001" />
+
+                        <span asp-validation-for="SKU"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="col-md-6">
+
+                        <label asp-for="Category"
+                               class="form-label">
+
+                            Category
+
+                        </label>
+
+                        <input asp-for="Category"
+                               class="form-control"
+                               placeholder="Example: Electronics" />
+
+                        <span asp-validation-for="Category"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- PRICE -->
+
+                    <div class="col-md-6">
+
+                        <label asp-for="Price"
+                               class="form-label">
+
+                            Price (₹)
+
+                        </label>
+
+                        <input asp-for="Price"
+                               type="number"
+                               step="0.01"
+                               class="form-control"
+                               placeholder="Enter price" />
+
+                        <span asp-validation-for="Price"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- STOCK -->
+
+                    <div class="col-md-6">
+
+                        <label asp-for="StockQuantity"
+                               class="form-label">
+
+                            Stock Quantity
+
+                        </label>
+
+                        <input asp-for="StockQuantity"
+                               type="number"
+                               class="form-control"
+                               placeholder="Enter stock quantity" />
+
+                        <span asp-validation-for="StockQuantity"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- REORDER LEVEL -->
+
+                    <div class="col-md-6">
+
+                        <label asp-for="ReorderLevel"
+                               class="form-label">
+
+                            Reorder Level
+
+                        </label>
+
+                        <input asp-for="ReorderLevel"
+                               type="number"
+                               class="form-control"
+                               placeholder="Example: 5" />
+
+                        <span asp-validation-for="ReorderLevel"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <!-- SUPPLIER -->
+
+                    <div class="col-12">
+
+                        <label asp-for="Supplier"
+                               class="form-label">
+
+                            Supplier
+
+                        </label>
+
+                        <input asp-for="Supplier"
+                               class="form-control"
+                               placeholder="Enter supplier name" />
+
+                        <span asp-validation-for="Supplier"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="button-row">
+
+                    <a asp-controller="Products"
+                       asp-action="Index"
+                       class="back-products-btn">
+
+                        ← Back to Products
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="save-btn">
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

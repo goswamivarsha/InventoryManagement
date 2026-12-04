@@ -1,0 +1,127 @@
+﻿@model IEnumerable<InventoryManagement.Models.Customer>
+
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1>Customers</h1>
+
+            <p class="text-muted">
+                Manage your customers.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a href="@Url.Action("Index", "Home")"
+               class="btn btn-secondary">
+                ← Home
+            </a>
+
+            <a href="@Url.Action("Create", "Customers")"
+               class="btn btn-primary">
+                + Add Customer
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var customer in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            @customer.CustomerName
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @customer.Phone
+                                    </td>
+
+                                    <td>
+                                        @customer.Email
+                                    </td>
+
+                                    <td>
+                                        @customer.Address
+                                    </td>
+
+                                    <td>
+
+                                        <a href="@Url.Action("Edit", "Customers", new { id = customer.CustomerId })"
+                                           class="btn btn-sm btn-warning">
+                                            Edit
+                                        </a>
+
+                                        <a href="@Url.Action("Delete", "Customers", new { id = customer.CustomerId })"
+                                           class="btn btn-sm btn-danger">
+                                            Delete
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+
+                    <h4>No Customers Found</h4>
+
+                    <p class="text-muted">
+                        Add your first customer.
+                    </p>
+
+                    <a href="@Url.Action("Create", "Customers")"
+                       class="btn btn-primary">
+                        + Add Customer
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

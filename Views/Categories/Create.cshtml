@@ -1,0 +1,303 @@
+﻿@model InventoryManagement.Models.Category
+
+@{
+    ViewData["Title"] = "Add Category";
+}
+
+<style>
+
+    .create-category-page {
+        min-height: calc(100vh - 56px);
+        padding: 50px 20px;
+        background: #07111f;
+        color: #e2e8f0;
+    }
+
+    .create-container {
+        max-width: 650px;
+        margin: auto;
+    }
+
+    .create-card {
+        background: rgba(11,25,41,.95);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 20px 50px rgba(0,0,0,.3);
+    }
+
+    .create-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .category-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 18px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(59,130,246,.1);
+        border: 1px solid rgba(59,130,246,.15);
+        font-size: 32px;
+    }
+
+    .create-header h1 {
+        color: white;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .create-header p {
+        color: #64748b;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .form-label {
+        color: #cbd5e1;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        background: #0f1e30;
+        border: 1px solid rgba(255,255,255,.1);
+        color: white;
+        border-radius: 10px;
+        padding: 12px 14px;
+    }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+        .form-control:focus {
+            background: #0f1e30;
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+        }
+
+    textarea.form-control {
+        min-height: 130px;
+        resize: vertical;
+    }
+
+    .field-note {
+        color: #64748b;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .button-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 30px;
+        gap: 12px;
+    }
+
+    .cancel-btn {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.12);
+        color: #cbd5e1;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .cancel-btn:hover {
+            background: rgba(255,255,255,.1);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .save-btn {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 10px 25px rgba(37,99,235,.25);
+        transition: .2s;
+    }
+
+        .save-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .validation-summary {
+        background: rgba(248,113,113,.08);
+        border: 1px solid rgba(248,113,113,.15);
+        border-radius: 10px;
+        padding: 12px 15px;
+        color: #fca5a5;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .text-danger {
+        color: #f87171 !important;
+        font-size: 12px;
+    }
+
+    @@media (max-width: 576px) {
+
+        .create-category-page {
+            padding: 30px 15px;
+        }
+
+        .create-card {
+            padding: 25px 20px;
+        }
+
+        .button-row {
+            flex-direction: column-reverse;
+        }
+
+        .cancel-btn,
+        .save-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+</style>
+
+
+<div class="create-category-page">
+
+    <div class="create-container">
+
+        <div class="create-card">
+
+            <!-- HEADER -->
+
+            <div class="create-header">
+
+                <div class="category-icon">
+                    🗂️
+                </div>
+
+                <h1>
+                    Add New Category
+                </h1>
+
+                <p>
+                    Create a category to organize your inventory products.
+                </p>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <form asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary">
+                </div>
+
+
+                <!-- CATEGORY NAME -->
+
+                <div class="mb-4">
+
+                    <label asp-for="CategoryName"
+                           class="form-label">
+
+                        Category Name
+
+                    </label>
+
+                    <input asp-for="CategoryName"
+                           class="form-control"
+                           placeholder="e.g. Electronics" />
+
+                    <span asp-validation-for="CategoryName"
+                          class="text-danger">
+                    </span>
+
+                    <div class="field-note">
+                        Enter a unique name for your category.
+                    </div>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="mb-4">
+
+                    <label asp-for="Description"
+                           class="form-label">
+
+                        Description
+
+                    </label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              placeholder="Describe this category..."></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger">
+                    </span>
+
+                    <div class="field-note">
+                        Add a short description to help identify the category.
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="button-row">
+
+                    <a asp-controller="Categories"
+                       asp-action="Index"
+                       class="cancel-btn">
+
+                        ← Cancel
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="save-btn">
+
+                        ✓ Save Category
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

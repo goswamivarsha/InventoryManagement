@@ -1,0 +1,291 @@
+﻿@model IEnumerable<InventoryManagement.Models.Sale>
+
+@{
+    ViewData["Title"] = "Sales";
+
+    var customerSummaries = Model
+        .Where(s => s.Customer != null)
+        .GroupBy(s => new
+        {
+            s.CustomerId,
+            CustomerName = s.Customer!.CustomerName
+        })
+        .Select(g => new
+        {
+            g.Key.CustomerName,
+            Transactions = g.Count(),
+            TotalQuantity = g.Sum(s => s.Quantity),
+            TotalSpent = g.Sum(s => s.TotalAmount),
+            LastPurchase = g.Max(s => s.SaleDate)
+        })
+        .OrderByDescending(g => g.TotalSpent)
+        .ToList();
+}
+
+<div class="container mt-5">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Sales Management</h1>
+            <p class="text-muted">
+                Track sales performance and customer purchasing activity.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + New Sale
+        </a>
+    </div>
+
+    <!-- Analytics Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Sales</p>
+                    <h3 class="text-success">
+                        ₹@(((decimal)ViewBag.TotalSales).ToString("N2"))
+                    </h3>
+                    <small class="text-muted">Total sales amount</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Transactions</p>
+                    <h3>@ViewBag.TotalTransactions</h3>
+                    <small class="text-muted">Recorded sales</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Top Selling Product</p>
+                    <h5>@ViewBag.TopSellingProduct</h5>
+                    <small class="text-muted">
+                        @ViewBag.TopProductQuantity units sold
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Top Customer</p>
+                    <h5>@ViewBag.TopCustomer</h5>
+                    <small class="text-muted">
+                        ₹@(((decimal)ViewBag.TopCustomerSpending).ToString("N2"))
+                    </small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Customer Purchase Summary -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Customer Purchase Summary</h5>
+            <small class="text-muted">
+                Customer purchasing details calculated from sales records.
+            </small>
+        </div>
+
+        <div class="card-body">
+
+            @if (!customerSummaries.Any())
+            {
+                <div class="text-center py-4">
+                    <h6>No customer purchase records found.</h6>
+                    <p class="text-muted mb-0">
+                        Customer analytics will appear after recording sales.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Transactions</th>
+                                <th>Total Quantity</th>
+                                <th>Total Spending</th>
+                                <th>Last Purchase</th>
+                                <th>Customer Type</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var customer in customerSummaries)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@customer.CustomerName</strong>
+                                    </td>
+
+                                    <td>@customer.Transactions</td>
+
+                                    <td>@customer.TotalQuantity</td>
+
+                                    <td>
+                                        ₹@customer.TotalSpent.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        @customer.LastPurchase.ToString("dd-MM-yyyy")
+                                    </td>
+
+                                    <td>
+                                        @if (customer.Transactions > 1)
+                                        {
+                                            <span class="badge bg-success">
+                                                Repeat Customer
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                New Customer
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <!-- Existing Sales List -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Sales List</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+
+                    <div style="font-size: 50px;">💰</div>
+
+                    <h4 class="mt-3">No Sales Found</h4>
+
+                    <p class="text-muted">
+                        Start by creating your first sale.
+                    </p>
+
+                    <a asp-action="Create" class="btn btn-primary">
+                        + Create Sale
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Product</th>
+                                <th>Customer</th>
+                                <th>Quantity</th>
+                                <th>Sale Price</th>
+                                <th>Total</th>
+                                <th>Sale Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @{
+                                var number = 1;
+                            }
+
+                            @foreach (var sale in Model)
+                            {
+                                <tr>
+
+                                    <td>@number</td>
+
+                                    <td>
+                                        <strong>
+                                            @sale.Product?.ProductName
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @sale.Customer?.CustomerName
+                                    </td>
+
+                                    <td>@sale.Quantity</td>
+
+                                    <td>
+                                        ₹@sale.SalePrice.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            ₹@sale.TotalAmount.ToString("N2")
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @sale.SaleDate.ToString("dd-MM-yyyy hh:mm tt")
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-1">
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@sale.SaleId"
+                                               class="btn btn-sm btn-outline-primary">
+                                                Edit
+                                            </a>
+
+                                            <a asp-action="Delete"
+                                               asp-route-id="@sale.SaleId"
+                                               class="btn btn-sm btn-outline-danger">
+                                                Delete
+                                            </a>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                                number++;
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

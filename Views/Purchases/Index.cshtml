@@ -1,0 +1,370 @@
+﻿@model IEnumerable<InventoryManagement.Models.Purchase>
+
+@{
+    ViewData["Title"] = "Purchases";
+}
+
+<style>
+    .purchase-page {
+        min-height: calc(100vh - 60px);
+        padding: 35px 4%;
+        background: #07111f;
+        color: #e2e8f0;
+    }
+
+    .purchase-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 15px;
+    }
+
+        .purchase-header h1 {
+            margin: 0;
+            color: white;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .purchase-header p {
+            margin: 6px 0 0;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+    .purchase-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-add-purchase,
+    .btn-home {
+        padding: 11px 17px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .btn-add-purchase {
+        background: #2563eb;
+        color: white;
+    }
+
+        .btn-add-purchase:hover {
+            background: #1d4ed8;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-home {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.12);
+        color: #cbd5e1;
+    }
+
+        .btn-home:hover {
+            background: rgba(255,255,255,.1);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .purchase-card {
+        background: rgba(11, 25, 41, .95);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    }
+
+    .purchase-card-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .purchase-card-header h2 {
+            margin: 0;
+            color: white;
+            font-size: 18px;
+        }
+
+    .purchase-count {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .purchase-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+        .purchase-table th {
+            padding: 14px 20px;
+            text-align: left;
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .purchase-table td {
+            padding: 16px 20px;
+            color: #cbd5e1;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .purchase-table tr:last-child td {
+            border-bottom: none;
+        }
+
+    .product-name {
+        color: white;
+        font-weight: 700;
+    }
+
+    .supplier-name {
+        color: #93c5fd;
+    }
+
+    .quantity {
+        color: #86efac;
+        font-weight: 700;
+    }
+
+    .price {
+        color: #fbbf24;
+        font-weight: 700;
+    }
+
+    .date {
+        color: #94a3b8;
+    }
+
+    .delete-btn {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 8px;
+        background: rgba(239,68,68,.1);
+        border: 1px solid rgba(239,68,68,.2);
+        color: #f87171;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+        .delete-btn:hover {
+            background: rgba(239,68,68,.2);
+            color: #fca5a5;
+        }
+
+    .empty-state {
+        padding: 60px 20px;
+        text-align: center;
+        color: #64748b;
+    }
+
+    .empty-state-icon {
+        font-size: 42px;
+        margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+        color: #cbd5e1;
+        margin-bottom: 7px;
+    }
+
+    .empty-state p {
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    @@media (max-width: 700px) {
+        .purchase-page {
+            padding: 25px 15px;
+        }
+
+        .purchase-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+
+<div class="purchase-page">
+
+    <!-- HEADER -->
+
+    <div class="purchase-header">
+
+        <div>
+
+            <h1>Purchases</h1>
+
+            <p>
+                Manage purchases and automatically update product stock.
+            </p>
+
+        </div>
+
+
+        <div class="purchase-actions">
+
+            <a href="@Url.Action("Index", "Home")"
+               class="btn-home">
+                ← Back to Home
+            </a>
+
+            <a href="@Url.Action("Create", "Purchases")"
+               class="btn-add-purchase">
+                + Add Purchase
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- PURCHASE LIST -->
+
+    <div class="purchase-card">
+
+        <div class="purchase-card-header">
+
+            <h2>
+                Purchase History
+            </h2>
+
+            <span class="purchase-count">
+                @(Model?.Count() ?? 0) Purchases
+            </span>
+
+        </div>
+
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-wrapper">
+
+                <table class="purchase-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Product</th>
+                            <th>Supplier</th>
+                            <th>Quantity</th>
+                            <th>Purchase Price</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @foreach (var purchase in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    <span class="product-name">
+                                        @(purchase.Product?.ProductName ?? "-")
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    <span class="supplier-name">
+                                        @(purchase.Supplier?.SupplierName ?? "-")
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    <span class="quantity">
+                                        @purchase.Quantity
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    <span class="price">
+                                        ₹@purchase.PurchasePrice.ToString("N2")
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    <span class="price">
+                                        ₹@((purchase.Quantity * purchase.PurchasePrice).ToString("N2"))
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    <span class="date">
+                                        @purchase.PurchaseDate.ToString("dd MMM yyyy")
+                                    </span>
+                                </td>
+
+
+                                <td>
+
+                                    <a href="@Url.Action("Delete", "Purchases", new { id = purchase.PurchaseId })"
+                                       class="delete-btn">
+                                        Delete
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+
+                <div class="empty-state-icon">
+                    🛒
+                </div>
+
+                <h3>
+                    No Purchases Yet
+                </h3>
+
+                <p>
+                    Add your first purchase to start tracking inventory.
+                </p>
+
+                <a href="@Url.Action("Create", "Purchases")"
+                   class="btn-add-purchase">
+                    + Add First Purchase
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</div>

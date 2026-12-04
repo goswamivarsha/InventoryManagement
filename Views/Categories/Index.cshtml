@@ -1,0 +1,460 @@
+﻿@model IEnumerable<InventoryManagement.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<style>
+
+    .categories-page {
+        min-height: calc(100vh - 56px);
+        padding: 35px 4%;
+        background: #07111f;
+        color: #e2e8f0;
+    }
+
+    .categories-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+        .categories-header h1 {
+            color: white;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .categories-header p {
+            color: #94a3b8;
+            margin: 7px 0 0;
+            font-size: 14px;
+        }
+
+    .header-buttons {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .back-home-btn {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.12);
+        color: #cbd5e1;
+        padding: 12px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .back-home-btn:hover {
+            background: rgba(255,255,255,.1);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .add-category-btn {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 10px 25px rgba(37,99,235,.25);
+        transition: .2s;
+    }
+
+        .add-category-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .categories-box {
+        background: rgba(11,25,41,.95);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    }
+
+    .category-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .search-box {
+        width: 320px;
+    }
+
+        .search-box input {
+            width: 100%;
+            height: 44px;
+            padding: 0 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.1);
+            background: #0f1e30;
+            color: white;
+            outline: none;
+        }
+
+            .search-box input::placeholder {
+                color: #64748b;
+            }
+
+            .search-box input:focus {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+            }
+
+    .category-count {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .categories-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .categories-table th {
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            padding: 14px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .categories-table td {
+            color: #cbd5e1;
+            font-size: 13px;
+            padding: 17px 10px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            vertical-align: middle;
+        }
+
+        .categories-table tr:last-child td {
+            border-bottom: none;
+        }
+
+    .category-name {
+        color: white;
+        font-weight: 600;
+    }
+
+    .category-id {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .category-badge {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        background: rgba(59,130,246,.1);
+        color: #60a5fa;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .description {
+        color: #94a3b8;
+    }
+
+    .action-btn {
+        border: none;
+        background: transparent;
+        padding: 5px 7px;
+        text-decoration: none;
+        font-size: 15px;
+    }
+
+    .edit-btn {
+        color: #60a5fa;
+    }
+
+    .delete-btn {
+        color: #f87171;
+    }
+
+    .action-btn:hover {
+        opacity: .7;
+    }
+
+    .empty-categories {
+        text-align: center;
+        padding: 70px 20px;
+    }
+
+    .empty-icon {
+        font-size: 50px;
+        margin-bottom: 15px;
+    }
+
+    .empty-categories h3 {
+        color: white;
+        font-weight: 700;
+    }
+
+    .empty-categories p {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    @@media (max-width: 768px) {
+
+        .categories-page {
+            padding: 25px 15px;
+        }
+
+        .categories-header {
+            display: block;
+        }
+
+        .header-buttons {
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .category-toolbar {
+            display: block;
+        }
+
+        .search-box {
+            width: 100%;
+        }
+
+        .category-count {
+            display: block;
+            margin-top: 12px;
+        }
+    }
+
+</style>
+
+
+<div class="categories-page">
+
+    <!-- HEADER -->
+
+    <div class="categories-header">
+
+        <div>
+
+            <h1>
+                Category Management
+            </h1>
+
+            <p>
+                Organize your products into categories.
+            </p>
+
+        </div>
+
+
+        <div class="header-buttons">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="back-home-btn">
+
+                ← Back to Home
+
+            </a>
+
+            <a asp-controller="Categories"
+               asp-action="Create"
+               class="add-category-btn">
+
+                + Add Category
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- CATEGORIES BOX -->
+
+    <div class="categories-box">
+
+        <div class="category-toolbar">
+
+            <div class="search-box">
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="🔎 Search categories..." />
+
+            </div>
+
+            <span class="category-count">
+
+                Showing @Model.Count() categories
+
+            </span>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            @if (Model.Any())
+            {
+                <table class="categories-table"
+                       id="categoriesTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Category</th>
+
+                            <th>Description</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @foreach (var category in Model)
+                        {
+                            <tr>
+
+                                <td>
+
+                                    <span class="category-id">
+
+                                        #@category.CategoryId
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="category-name">
+
+                                        @category.CategoryName
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="description">
+
+                                        @category.Description
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <a asp-controller="Categories"
+                                       asp-action="Edit"
+                                       asp-route-id="@category.CategoryId"
+                                       class="action-btn edit-btn"
+                                       title="Edit">
+
+                                        ✏️
+
+                                    </a>
+
+                                    <a asp-controller="Categories"
+                                       asp-action="Delete"
+                                       asp-route-id="@category.CategoryId"
+                                       class="action-btn delete-btn"
+                                       title="Delete">
+
+                                        🗑️
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+            }
+            else
+            {
+                <div class="empty-categories">
+
+                    <div class="empty-icon">
+                        🗂️
+                    </div>
+
+                    <h3>
+                        No Categories Yet
+                    </h3>
+
+                    <p>
+                        Create your first category to organize your products.
+                    </p>
+
+                    <a asp-controller="Categories"
+                       asp-action="Create"
+                       class="add-category-btn">
+
+                        + Add Your First Category
+
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    document.getElementById("searchInput")?.addEventListener("keyup", function() {
+
+        var searchValue = this.value.toLowerCase();
+
+        var rows = document.querySelectorAll("#categoriesTable tbody tr");
+
+        rows.forEach(function(row) {
+
+            var rowText = row.innerText.toLowerCase();
+
+            if (rowText.includes(searchValue)) {
+                row.style.display = "";
+            }
+            else {
+                row.style.display = "none";
+            }
+
+        });
+
+    });
+
+</script>

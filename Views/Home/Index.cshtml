@@ -1,0 +1,964 @@
+﻿@{
+    ViewData["Title"] = "Inventory Management";
+}
+
+<div class="inventory-navbar">
+
+    <a href="@Url.Action("Index", "Home")" class="brand">
+
+        <div class="brand-icon">
+            📦
+        </div>
+
+        <div class="brand-text">
+            <span>INVENTORY</span>
+            <span>MANAGEMENT</span>
+        </div>
+
+    </a>
+
+
+    <nav class="nav-menu">
+
+        <a class="active"
+           href="@Url.Action("Index", "Home")">
+            🏠 Dashboard
+        </a>
+
+        <a href="@Url.Action("Index", "Products")">
+            📦 Products
+        </a>
+
+        <a href="@Url.Action("Index", "Purchases")">
+            🛒 Purchases
+        </a>
+
+        <a href="@Url.Action("Index", "Sales")">
+            🏷️ Sales
+        </a>
+
+        <a href="@Url.Action("Index", "Reports")">
+            📊 Reports
+        </a>
+
+        <a href="@Url.Action("Index", "Suppliers")">
+            🚚 Suppliers
+        </a>
+
+        <a href="@Url.Action("Index", "Categories")">
+            🗂️ Categories
+        </a>
+
+    </nav>
+
+
+    <!-- LOGGED-IN USER -->
+
+    <div class="nav-admin">
+
+        <a asp-controller="Account"
+           asp-action="Profile"
+           style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:10px;">
+
+            <div class="admin-avatar">
+                👤
+            </div>
+
+            <span>
+                @(User.Identity?.IsAuthenticated == true
+                    ? User.Identity.Name
+                    : "Guest")
+            </span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<section class="inventory-hero">
+
+    <div class="hero-content">
+
+        <div class="row align-items-center g-5">
+
+            <!-- LEFT SIDE -->
+
+            <div class="col-lg-6">
+
+                <div class="hero-badge">
+                    ✦ SMART ERP INVENTORY SYSTEM
+                </div>
+
+                <h1 class="hero-title">
+
+                    Welcome to
+
+                    <br />
+
+                    <span class="blue">
+                        Inventory
+                    </span>
+
+                    <br />
+
+                    Management
+
+                </h1>
+
+                <p class="hero-description">
+
+                    Manage your products, stock, suppliers, purchases
+                    and sales from one powerful ERP inventory management
+                    system.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="@Url.Action("Create", "Products")"
+                       class="btn-primary-custom">
+
+                        🚀 Add Product
+
+                    </a>
+
+                    <a href="#dashboard"
+                       class="btn-secondary-custom">
+
+                        Explore Dashboard ↓
+
+                    </a>
+
+                </div>
+
+
+                <!-- REAL DATABASE STATS -->
+
+                <div class="row g-3 bottom-stats">
+
+                    <div class="col-md-4">
+
+                        <a href="@Url.Action("Index", "Products")"
+                           class="dashboard-card-link">
+
+                            <div class="bottom-stat">
+
+                                <div class="bottom-stat-number">
+                                    @ViewBag.TotalProducts
+                                </div>
+
+                                <div class="bottom-stat-label">
+                                    Total Products
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <a href="@Url.Action("Index", "Categories")"
+                           class="dashboard-card-link">
+
+                            <div class="bottom-stat">
+
+                                <div class="bottom-stat-number">
+                                    @ViewBag.TotalCategories
+                                </div>
+
+                                <div class="bottom-stat-label">
+                                    Categories
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <a href="@Url.Action("Index", "Suppliers")"
+                           class="dashboard-card-link">
+
+                            <div class="bottom-stat">
+
+                                <div class="bottom-stat-number">
+                                    @ViewBag.TotalSuppliers
+                                </div>
+
+                                <div class="bottom-stat-label">
+                                    Suppliers
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="col-lg-6" id="dashboard">
+
+                <div class="dashboard-panel">
+
+                    <div class="dashboard-heading">
+
+                        <h3>
+                            📊 Inventory Dashboard
+                        </h3>
+
+                        <div class="live-status">
+
+                            <span class="live-dot"></span>
+
+                            System Online
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DATABASE CARDS -->
+
+                    <div class="row g-3">
+
+
+                        <!-- TOTAL PRODUCTS -->
+
+                        <div class="col-6">
+
+                            <a href="@Url.Action("Index", "Products")"
+                               class="dashboard-card-link">
+
+                                <div class="stat-card blue-card">
+
+                                    <div class="stat-icon">
+                                        📦
+                                    </div>
+
+                                    <div class="stat-label">
+                                        Total Products
+                                    </div>
+
+                                    <div class="stat-value">
+                                        @ViewBag.TotalProducts
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- LOW STOCK -->
+
+                        <div class="col-6">
+
+                            <a href="#stock-status"
+                               class="dashboard-card-link">
+
+                                <div class="stat-card red-card">
+
+                                    <div class="stat-icon">
+                                        ⚠️
+                                    </div>
+
+                                    <div class="stat-label">
+                                        Low Stock Items
+                                    </div>
+
+                                    <div class="stat-value">
+                                        @ViewBag.LowStockProducts
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- TOTAL PURCHASES -->
+
+                        <div class="col-6">
+
+                            <a href="@Url.Action("Index", "Purchases")"
+                               class="dashboard-card-link">
+
+                                <div class="stat-card green-card">
+
+                                    <div class="stat-icon">
+                                        🛒
+                                    </div>
+
+                                    <div class="stat-label">
+                                        Total Purchases
+                                    </div>
+
+                                    <div class="stat-value">
+                                        @ViewBag.TotalPurchases
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- SUPPLIERS -->
+
+                        <div class="col-6">
+
+                            <a href="@Url.Action("Index", "Suppliers")"
+                               class="dashboard-card-link">
+
+                                <div class="stat-card orange-card">
+
+                                    <div class="stat-icon">
+                                        🚚
+                                    </div>
+
+                                    <div class="stat-label">
+                                        Suppliers
+                                    </div>
+
+                                    <div class="stat-value">
+                                        @ViewBag.TotalSuppliers
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INVENTORY SUMMARY -->
+
+                    <div class="quick-title">
+                        Inventory Summary
+                    </div>
+
+                    <div class="row g-2">
+
+
+                        <!-- TOTAL STOCK -->
+
+                        <div class="col-4">
+
+                            <a href="@Url.Action("Index", "Products")"
+                               class="dashboard-card-link">
+
+                                <div class="quick-card">
+
+                                    <span class="quick-icon">
+                                        📊
+                                    </span>
+
+                                    <small>
+                                        Total Stock
+                                    </small>
+
+                                    <strong>
+                                        @ViewBag.TotalStock
+                                    </strong>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- CATEGORIES -->
+
+                        <div class="col-4">
+
+                            <a href="@Url.Action("Index", "Categories")"
+                               class="dashboard-card-link">
+
+                                <div class="quick-card">
+
+                                    <span class="quick-icon">
+                                        🗂️
+                                    </span>
+
+                                    <small>
+                                        Categories
+                                    </small>
+
+                                    <strong>
+                                        @ViewBag.TotalCategories
+                                    </strong>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- OUT OF STOCK -->
+
+                        <div class="col-4">
+
+                            <a href="#out-of-stock"
+                               class="dashboard-card-link">
+
+                                <div class="quick-card">
+
+                                    <span class="quick-icon">
+                                        📦
+                                    </span>
+
+                                    <small>
+                                        Out Of Stock
+                                    </small>
+
+                                    <strong>
+                                        @ViewBag.OutOfStockProducts
+                                    </strong>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUICK ACCESS -->
+
+                    <div class="quick-title">
+                        Quick Access
+                    </div>
+
+                    <div class="row g-2">
+
+
+                        <div class="col-3">
+
+                            <a href="@Url.Action("Create", "Products")"
+                               class="quick-card">
+
+                                <span class="quick-icon">
+                                    📦
+                                </span>
+
+                                <small>
+                                    Add Product
+                                </small>
+
+                            </a>
+
+                        </div>
+
+
+                        <div class="col-3">
+
+                            <a href="@Url.Action("Create", "Purchases")"
+                               class="quick-card">
+
+                                <span class="quick-icon">
+                                    🛒
+                                </span>
+
+                                <small>
+                                    Purchase
+                                </small>
+
+                            </a>
+
+                        </div>
+
+
+                        <div class="col-3">
+
+                            <a href="@Url.Action("Create", "Sales")"
+                               class="quick-card">
+
+                                <span class="quick-icon">
+                                    💰
+                                </span>
+
+                                <small>
+                                    New Sale
+                                </small>
+
+                            </a>
+
+                        </div>
+
+
+                        <div class="col-3">
+
+                            <a href="#stock-status"
+                               class="quick-card">
+
+                                <span class="quick-icon">
+                                    📈
+                                </span>
+
+                                <small>
+                                    Stock Status
+                                </small>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- LIVE STOCK STATUS -->
+
+<div class="container mt-5 mb-5" id="stock-status">
+
+    <div class="row g-4">
+
+
+        <!-- LOW STOCK -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h4 class="mb-0">
+                            ⚠️ Low Stock
+                        </h4>
+
+                        <span class="badge bg-warning text-dark">
+                            @ViewBag.LowStockProducts
+                        </span>
+
+                    </div>
+
+
+                    @if (ViewBag.LowStockList != null)
+                    {
+                        var lowStockList =
+                            ViewBag.LowStockList as IEnumerable<InventoryManagement.Models.Product>;
+
+                        if (lowStockList != null && lowStockList.Any())
+                        {
+                            <div class="table-responsive">
+
+                                <table class="table table-sm align-middle">
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>
+                                                Product
+                                            </th>
+
+                                            <th>
+                                                SKU
+                                            </th>
+
+                                            <th>
+                                                Stock
+                                            </th>
+
+                                            <th>
+                                                Reorder
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        @foreach (var product in lowStockList)
+                                        {
+                                            <tr>
+
+                                                <td>
+                                                    <strong>
+                                                        @product.ProductName
+                                                    </strong>
+                                                </td>
+
+                                                <td>
+                                                    @product.SKU
+                                                </td>
+
+                                                <td>
+
+                                                    <span class="badge bg-warning text-dark">
+                                                        @product.StockQuantity
+                                                    </span>
+
+                                                </td>
+
+                                                <td>
+                                                    @product.ReorderLevel
+                                                </td>
+
+                                            </tr>
+                                        }
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center text-muted py-4">
+
+                                <div style="font-size: 35px;">
+                                    ✅
+                                </div>
+
+                                <p class="mb-0">
+                                    No low stock products.
+                                </p>
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted py-4">
+
+                            <div style="font-size: 35px;">
+                                ✅
+                            </div>
+
+                            <p class="mb-0">
+                                No low stock products.
+                            </p>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- OUT OF STOCK -->
+
+        <div class="col-lg-6" id="out-of-stock">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h4 class="mb-0">
+                            🔴 Out of Stock
+                        </h4>
+
+                        <span class="badge bg-danger">
+                            @ViewBag.OutOfStockProducts
+                        </span>
+
+                    </div>
+
+
+                    @if (ViewBag.OutOfStockList != null)
+                    {
+                        var outOfStockList =
+                            ViewBag.OutOfStockList as IEnumerable<InventoryManagement.Models.Product>;
+
+                        if (outOfStockList != null && outOfStockList.Any())
+                        {
+                            <div class="table-responsive">
+
+                                <table class="table table-sm align-middle">
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>
+                                                Product
+                                            </th>
+
+                                            <th>
+                                                SKU
+                                            </th>
+
+                                            <th>
+                                                Status
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        @foreach (var product in outOfStockList)
+                                        {
+                                            <tr>
+
+                                                <td>
+                                                    <strong>
+                                                        @product.ProductName
+                                                    </strong>
+                                                </td>
+
+                                                <td>
+                                                    @product.SKU
+                                                </td>
+
+                                                <td>
+
+                                                    <span class="badge bg-danger">
+                                                        Out of Stock
+                                                    </span>
+
+                                                </td>
+
+                                            </tr>
+                                        }
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center text-muted py-4">
+
+                                <div style="font-size: 35px;">
+                                    ✅
+                                </div>
+
+                                <p class="mb-0">
+                                    All products are in stock.
+                                </p>
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted py-4">
+
+                            <div style="font-size: 35px;">
+                                ✅
+                            </div>
+
+                            <p class="mb-0">
+                                All products are in stock.
+                            </p>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- LOW STOCK POPUP -->
+@{
+    var lowStockProducts =
+        ViewBag.LowStockList as IEnumerable<InventoryManagement.Models.Product>;
+}
+
+@if (lowStockProducts != null && lowStockProducts.Any())
+{
+    <div class="modal fade"
+         id="lowStockModal"
+         tabindex="-1"
+         aria-labelledby="lowStockModalLabel"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header bg-warning">
+
+                    <h5 class="modal-title"
+                        id="lowStockModalLabel">
+
+                        ⚠️ Low Stock Alert
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <p class="mb-3">
+                        The following products are running low on stock:
+                    </p>
+
+                    <div class="list-group">
+
+                        @foreach (var product in lowStockProducts)
+                        {
+                            <div class="list-group-item
+                                d-flex
+                                justify-content-between
+                                align-items-center">
+
+                                <div>
+
+                                    <strong>
+                                        @product.ProductName
+                                    </strong>
+
+                                    <br />
+
+                                    <small class="text-muted">
+                                        SKU: @product.SKU
+                                    </small>
+
+                                </div>
+
+                                <span class="badge bg-warning text-dark">
+                                    Stock: @product.StockQuantity
+                                </span>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <a href="#stock-status"
+                       class="btn btn-warning"
+                       data-bs-dismiss="modal">
+
+                        View Low Stock
+
+                    </a>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+}
+
+
+
+<!-- LOW STOCK POPUP SCRIPT -->
+@if (lowStockProducts != null && lowStockProducts.Any())
+{
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            var lowStockModalElement =
+                document.getElementById("lowStockModal");
+
+            if (lowStockModalElement &&
+                typeof bootstrap !== "undefined") {
+
+                var lowStockModal =
+                    new bootstrap.Modal(lowStockModalElement);
+
+                lowStockModal.show();
+
+            }
+
+        });
+
+    </script>
+}
+
+
+<!-- DASHBOARD CARD LINK STYLING -->
+
+<style>
+
+    .dashboard-card-link {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        width: 100%;
+    }
+
+        .dashboard-card-link:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .dashboard-card-link .stat-card,
+        .dashboard-card-link .quick-card,
+        .dashboard-card-link .bottom-stat {
+            cursor: pointer;
+        }
+
+</style>

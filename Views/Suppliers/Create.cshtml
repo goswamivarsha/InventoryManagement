@@ -1,0 +1,322 @@
+﻿@model InventoryManagement.Models.Supplier
+
+@{
+    ViewData["Title"] = "Add Supplier";
+}
+
+<style>
+
+    .supplier-form-page {
+        min-height: calc(100vh - 56px);
+        padding: 50px 20px;
+        background: #07111f;
+        color: #e2e8f0;
+    }
+
+    .supplier-form-container {
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .supplier-form-card {
+        background: rgba(11,25,41,.95);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 20px 50px rgba(0,0,0,.3);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 18px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(59,130,246,.1);
+        border: 1px solid rgba(59,130,246,.15);
+        font-size: 32px;
+    }
+
+    .form-header h1 {
+        color: white;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .form-header p {
+        color: #64748b;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .form-label {
+        color: #cbd5e1;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        background: #0f1e30;
+        border: 1px solid rgba(255,255,255,.1);
+        color: white;
+        border-radius: 10px;
+        padding: 12px 14px;
+    }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+        .form-control:focus {
+            background: #0f1e30;
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+        }
+
+    textarea.form-control {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .button-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        gap: 12px;
+    }
+
+    .cancel-btn {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.12);
+        color: #cbd5e1;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .cancel-btn:hover {
+            background: rgba(255,255,255,.1);
+            color: white;
+        }
+
+    .save-btn {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+        .save-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .text-danger {
+        color: #f87171 !important;
+        font-size: 12px;
+    }
+
+    @@media (max-width: 576px) {
+
+        .supplier-form-card {
+            padding: 25px 20px;
+        }
+
+        .button-row {
+            flex-direction: column-reverse;
+        }
+
+        .cancel-btn,
+        .save-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+</style>
+
+
+<div class="supplier-form-page">
+
+    <div class="supplier-form-container">
+
+        <div class="supplier-form-card">
+
+            <div class="form-header">
+
+                <div class="form-icon">
+                    🏢
+                </div>
+
+                <h1>
+                    Add New Supplier
+                </h1>
+
+                <p>
+                    Add supplier and business contact information.
+                </p>
+
+            </div>
+
+
+            <form asp-action="Create" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="SupplierName"
+                               class="form-label">
+
+                            Supplier Name
+
+                        </label>
+
+                        <input asp-for="SupplierName"
+                               class="form-control"
+                               placeholder="e.g. Rahul Sharma" />
+
+                        <span asp-validation-for="SupplierName"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="CompanyName"
+                               class="form-label">
+
+                            Company Name
+
+                        </label>
+
+                        <input asp-for="CompanyName"
+                               class="form-control"
+                               placeholder="e.g. ABC Electronics" />
+
+                        <span asp-validation-for="CompanyName"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="Email"
+                               class="form-label">
+
+                            Email Address
+
+                        </label>
+
+                        <input asp-for="Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="supplier@example.com" />
+
+                        <span asp-validation-for="Email"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="Phone"
+                               class="form-label">
+
+                            Phone Number
+
+                        </label>
+
+                        <input asp-for="Phone"
+                               class="form-control"
+                               placeholder="+91 98765 43210" />
+
+                        <span asp-validation-for="Phone"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+
+                    <div class="col-12 mb-4">
+
+                        <label asp-for="Address"
+                               class="form-label">
+
+                            Address
+
+                        </label>
+
+                        <textarea asp-for="Address"
+                                  class="form-control"
+                                  placeholder="Enter supplier address..."></textarea>
+
+                        <span asp-validation-for="Address"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="button-row">
+
+                    <a asp-controller="Suppliers"
+                       asp-action="Index"
+                       class="cancel-btn">
+
+                        ← Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="save-btn">
+
+                        ✓ Save Supplier
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}
